@@ -128,21 +128,49 @@ Debatrix follows a client-server architecture with REST APIs, real-time communic
 <h3>High-Level Architecture</h3>
 
 ```mermaid
-flowchart TD
-    A[User] --> B[React Frontend]
-    B --> C[Express Backend]
-    B <--> D[Socket.IO Server]
-    C --> E[MongoDB]
-    D --> F[LangGraph Debate Workflow]
-    F --> G[Claude]
-    F --> H[ChatGPT]
-    F --> I[DeepSeek Judge]
-    F --> E
-    C --> J[Aftermath Controller]
-    J --> K[LangGraph Aftermath Workflow]
-    K --> G
-    K --> H
-    K --> E
+    flowchart TB
+    USER["User"]
+    FE["React + Vite Frontend"]
+
+    API["Express + TypeScript Backend"]
+    SOCKET["Socket.IO Server"]
+
+    AUTH["Authentication & Match Controllers"]
+    HANDLER["Debate Socket Handler"]
+
+    DB[("MongoDB Atlas")]
+
+    GRAPH["LangGraph Debate Workflow"]
+    AFTER["Aftermath Controller"]
+    AFTERGRAPH["LangGraph Aftermath Workflow"]
+
+    CLAUDE["Claude"]
+    GPT["ChatGPT"]
+    DEEPSEEK["DeepSeek Judge"]
+
+    USER --> FE
+
+    FE <-->|REST API| API
+    FE <-->|Real-Time Events| SOCKET
+
+    API --> AUTH
+    AUTH <--> DB
+
+    SOCKET --> HANDLER
+    HANDLER <--> DB
+    HANDLER --> GRAPH
+
+    GRAPH --> CLAUDE
+    GRAPH --> GPT
+    GRAPH --> DEEPSEEK
+    GRAPH --> DB
+
+    API --> AFTER
+    AFTER --> AFTERGRAPH
+
+    AFTERGRAPH --> CLAUDE
+    AFTERGRAPH --> GPT
+    AFTERGRAPH --> DB
 ```
 
 <h3>Architecture Components</h3>
