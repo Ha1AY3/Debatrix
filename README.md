@@ -128,135 +128,150 @@ Debatrix follows a client-server architecture with REST APIs, real-time communic
 <h3>High-Level Architecture</h3>
 
 ```mermaid
+
 flowchart TB
 
-    USER(["👤 USER"])
+    USER["USER"]
 
-    subgraph FRONTEND["01 · PRESENTATION LAYER"]
+    subgraph CLIENT["CLIENT TIER"]
         direction TB
-        UI["React + Vite Application"]
-        AUTH_UI["Authentication Pages"]
-        DEBATE_UI["Debate Arena"]
-        HISTORY_UI["Match History & Replay"]
-
-        UI --> AUTH_UI
-        UI --> DEBATE_UI
-        UI --> HISTORY_UI
-    end
-
-    subgraph COMM["02 · COMMUNICATION LAYER"]
-        direction LR
-        REST["REST API<br/>Axios"]
-        SOCKET["Socket.IO Client<br/>Real-Time Events"]
-    end
-
-    subgraph BACKEND["03 · BACKEND APPLICATION LAYER"]
-        direction TB
-
-        EXPRESS["Express + TypeScript Server"]
-
-        subgraph API["REST API MODULES"]
+        APP["React + Vite Application"]
+        subgraph UI_MODULES["Frontend Modules"]
             direction LR
-            AUTH["Authentication<br/>Register · Login · Verify"]
-            MATCH["Match Management<br/>Create · Fetch · Delete"]
-            AFTER["Aftermath Controller<br/>Start & Persist"]
+            AUTH_UI["Authentication"]
+            ARENA["Debate Arena"]
+            HISTORY["Match History & Replay"]
+        end
+        APP --> UI_MODULES
+    end
+
+    subgraph TRANSPORT["COMMUNICATION TIER"]
+        direction LR
+        REST["REST API<br/>Axios / HTTP"]
+        REALTIME["Real-Time Channel<br/>Socket.IO"]
+    end
+
+    subgraph SERVER["APPLICATION TIER — Node.js / Express / TypeScript"]
+        direction TB
+
+        subgraph REST_SERVICES["REST API SERVICES"]
+            direction LR
+            AUTH_API["Auth Controller<br/>Register · Login · Verify"]
+            MATCH_API["Match Controller<br/>Create · Fetch · Delete"]
+            AFTER_API["Aftermath Controller<br/>Start · Persist"]
         end
 
-        subgraph REALTIME["REAL-TIME MODULE"]
+        subgraph SOCKET_SERVICES["REAL-TIME SERVICES"]
             direction TB
             SOCKET_SERVER["Socket.IO Server"]
-            HANDLER["Debate Socket Handler"]
+            SOCKET_AUTH["Socket Authentication<br/>JWT Cookie Verification"]
+            DEBATE_HANDLER["Debate Socket Handler<br/>Match Ownership · Event Routing"]
+            SOCKET_SERVER --> SOCKET_AUTH --> DEBATE_HANDLER
         end
-
-        EXPRESS --> AUTH
-        EXPRESS --> MATCH
-        EXPRESS --> AFTER
-        SOCKET_SERVER --> HANDLER
     end
 
-    subgraph AI["04 · AI ORCHESTRATION LAYER"]
+    subgraph ORCHESTRATION["AI ORCHESTRATION TIER — LangGraph"]
         direction TB
 
-        subgraph DEBATE["MAIN DEBATE WORKFLOW · LANGGRAPH"]
+        subgraph DEBATE_FLOW["DEBATE GRAPH"]
             direction LR
-            OPEN["Round 1<br/>Opening Arguments"]
-            COUNTER["Round 2<br/>Counterarguments"]
-            FINAL["Round 3<br/>Final Arguments"]
-            JUDGE["DeepSeek<br/>Judging & Verdict"]
-
-            OPEN --> COUNTER
-            COUNTER --> FINAL
-            FINAL --> JUDGE
+            OPEN["Opening Arguments"]
+            COUNTER["Counterarguments"]
+            FINAL["Final Arguments"]
+            OPEN --> COUNTER --> FINAL
+            FINAL --> JUDGE["Judge Node"]
         end
 
-        subgraph AFTERMATH["AFTERMATH WORKFLOW · LANGGRAPH"]
-            direction TB
-            GENERATE["Generate Personality-Driven<br/>Conversation"]
-            ALTERNATE["Alternate Between<br/>Claude & ChatGPT"]
-            COMPLETE["Complete Conversation"]
-
-            GENERATE --> ALTERNATE
-            ALTERNATE --> COMPLETE
+        subgraph AFTERMATH_FLOW["AFTERMATH GRAPH"]
+            direction LR
+            GENERATE["Generate Response"]
+            ALTERNATE["Alternate Speakers"]
+            FINISH["Completion Check"]
+            GENERATE --> ALTERNATE --> FINISH
+            FINISH -. "Continue" .-> GENERATE
         end
     end
 
-    subgraph MODELS["05 · AI MODEL PROVIDERS"]
+    subgraph AI_PROVIDERS["EXTERNAL AI PROVIDERS"]
         direction LR
         CLAUDE["Anthropic<br/>Claude"]
-        GPT["OpenAI<br/>ChatGPT"]
+        OPENAI["OpenAI<br/>ChatGPT"]
         DEEPSEEK["DeepSeek<br/>Judge"]
     end
 
-    subgraph DATA["DATA PERSISTENCE"]
-        DB[("MongoDB Atlas<br/>Users · Matches · Rounds<br/>Verdicts · Aftermath")]
+    subgraph PERSISTENCE["DATA TIER"]
+        DB[("MongoDB Atlas")]
+        USER_DATA["User Accounts"]
+        MATCH_DATA["Match Records"]
+        DEBATE_DATA["Rounds & Verdicts"]
+        AFTER_DATA["Aftermath Messages"]
+
+        DB --- USER_DATA
+        DB --- MATCH_DATA
+        DB --- DEBATE_DATA
+        DB --- AFTER_DATA
     end
 
-    USER --> UI
+    USER --> APP
 
-    UI --> REST
-    UI <--> SOCKET
+    APP --> REST
+    APP <--> REALTIME
 
-    REST --> EXPRESS
-    SOCKET --> SOCKET_SERVER
+    REST --> AUTH_API
+    REST --> MATCH_API
+    REST --> AFTER_API
 
-    HANDLER --> OPEN
-    JUDGE --> MODELS
-    GENERATE --> MODELS
+    REALTIME --> SOCKET_SERVER
 
-    AUTH <--> DB
-    MATCH <--> DB
-    HANDLER <--> DB
+    AUTH_API <--> DB
+    MATCH_API <--> DB
+    DEBATE_HANDLER <--> DB
+    AFTER_API <--> DB
+
+    DEBATE_HANDLER --> DEBATE_FLOW
+    AFTER_API --> AFTERMATH_FLOW
+
+    OPEN --> CLAUDE
+    OPEN --> OPENAI
+    COUNTER --> CLAUDE
+    COUNTER --> OPENAI
+    FINAL --> CLAUDE
+    FINAL --> OPENAI
+
+    JUDGE --> DEEPSEEK
+
+    GENERATE --> CLAUDE
+    GENERATE --> OPENAI
+
     JUDGE --> DB
-    COMPLETE --> DB
-    AFTER <--> DB
-    AFTER --> GENERATE
+    FINISH --> DB
 
-    classDef user fill:#F5C66B,stroke:#B88936,color:#17252B,stroke-width:2px
-    classDef frontend fill:#163D4A,stroke:#35D6C5,color:#FFFFFF,stroke-width:2px
-    classDef communication fill:#193B57,stroke:#60A5FA,color:#FFFFFF,stroke-width:2px
-    classDef backend fill:#263C49,stroke:#7DD3FC,color:#FFFFFF,stroke-width:2px
-    classDef workflow fill:#35264F,stroke:#B99AFF,color:#FFFFFF,stroke-width:2px
-    classDef models fill:#44331E,stroke:#F5C66B,color:#FFFFFF,stroke-width:2px
-    classDef database fill:#173D35,stroke:#4ADE80,color:#FFFFFF,stroke-width:2px
+    classDef client fill:#153B46,stroke:#35D6C5,color:#FFFFFF
+    classDef transport fill:#183B59,stroke:#60A5FA,color:#FFFFFF
+    classDef application fill:#203846,stroke:#7DD3FC,color:#FFFFFF
+    classDef orchestration fill:#34264B,stroke:#B99AFF,color:#FFFFFF
+    classDef provider fill:#49361E,stroke:#F5C66B,color:#FFFFFF
+    classDef persistence fill:#173D32,stroke:#4ADE80,color:#FFFFFF
 
-    class USER user
-    class UI,AUTH_UI,DEBATE_UI,HISTORY_UI frontend
-    class REST,SOCKET communication
-    class EXPRESS,AUTH,MATCH,AFTER,SOCKET_SERVER,HANDLER backend
-    class OPEN,COUNTER,FINAL,JUDGE,GENERATE,ALTERNATE,COMPLETE workflow
-    class CLAUDE,GPT,DEEPSEEK models
-    class DB database
+    class APP,AUTH_UI,ARENA,HISTORY client
+    class REST,REALTIME transport
+    class AUTH_API,MATCH_API,AFTER_API,SOCKET_SERVER,SOCKET_AUTH,DEBATE_HANDLER application
+    class OPEN,COUNTER,FINAL,JUDGE,GENERATE,ALTERNATE,FINISH orchestration
+    class CLAUDE,OPENAI,DEEPSEEK provider
+    class DB,USER_DATA,MATCH_DATA,DEBATE_DATA,AFTER_DATA persistence
 
-    style FRONTEND fill:#102C35,stroke:#35D6C5,color:#FFFFFF
-    style COMM fill:#132B40,stroke:#60A5FA,color:#FFFFFF
-    style BACKEND fill:#172B38,stroke:#7DD3FC,color:#FFFFFF
-    style API fill:#1C3440,stroke:#7DD3FC,color:#FFFFFF
-    style REALTIME fill:#1C3440,stroke:#7DD3FC,color:#FFFFFF
-    style AI fill:#241B35,stroke:#B99AFF,color:#FFFFFF
-    style DEBATE fill:#302342,stroke:#B99AFF,color:#FFFFFF
-    style AFTERMATH fill:#302342,stroke:#B99AFF,color:#FFFFFF
-    style MODELS fill:#302719,stroke:#F5C66B,color:#FFFFFF
-    style DATA fill:#142E29,stroke:#4ADE80,color:#FFFFFF
+    style CLIENT fill:#102A33,stroke:#35D6C5,color:#FFFFFF
+    style UI_MODULES fill:#153B46,stroke:#35D6C5,color:#FFFFFF
+    style TRANSPORT fill:#112B42,stroke:#60A5FA,color:#FFFFFF
+    style SERVER fill:#142C39,stroke:#7DD3FC,color:#FFFFFF
+    style REST_SERVICES fill:#1C3542,stroke:#7DD3FC,color:#FFFFFF
+    style SOCKET_SERVICES fill:#1C3542,stroke:#7DD3FC,color:#FFFFFF
+    style ORCHESTRATION fill:#241B35,stroke:#B99AFF,color:#FFFFFF
+    style DEBATE_FLOW fill:#302342,stroke:#B99AFF,color:#FFFFFF
+    style AFTERMATH_FLOW fill:#302342,stroke:#B99AFF,color:#FFFFFF
+    style AI_PROVIDERS fill:#302719,stroke:#F5C66B,color:#FFFFFF
+    style PERSISTENCE fill:#142E29,stroke:#4ADE80,color:#FFFFFF
+
 ```
 
 <h3>Architecture Components</h3>
