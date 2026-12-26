@@ -1,0 +1,173 @@
+@use "../../../../../styles/variable" as *;
+
+.argument-card {
+  width: 100%;
+  min-width: 0;
+  height: 270px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 20px 24px;
+
+  border: 1px solid transparent;
+  border-radius: 30px;
+
+  background: rgba(8, 36, 45, 0.92);
+
+  &__header {
+    flex-shrink: 0;
+    margin-bottom: 20px;
+  }
+
+  &__identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+    }
+
+    h3 {
+      color: $text-primary;
+      font-family: $font-heading;
+      font-size: $font-lg;
+      font-weight: 700;
+    }
+
+    span {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: $font-xs;
+      font-weight: 600;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 10px;
+
+    p {
+      color: $text-primary;
+      font-family: $font-primary;
+      font-size: $font-sm;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(168, 181, 189, 0.4);
+      border-radius: 10px;
+    }
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(168, 181, 189, 0.4) transparent;
+  }
+
+  // Claude
+  &--claude {
+    border-color: rgba(245, 163, 75, 0.85);
+    box-shadow:
+      0 0 18px rgba(245, 163, 75, 0.15),
+      inset 0 0 15px rgba(245, 163, 75, 0.035);
+
+    .argument-card__identity span {
+      color: #F5A34B;
+    }
+  }
+
+  // ChatGPT
+  &--chatgpt {
+    border-color: rgba(53, 214, 197, 0.85);
+    box-shadow:
+      0 0 18px rgba(53, 214, 197, 0.15),
+      inset 0 0 15px rgba(53, 214, 197, 0.035);
+
+    .argument-card__identity span {
+      color: #35D6C5;
+    }
+  }
+
+  .argument-card__loading {
+    opacity: 0.7;
+    font-style: italic;
+  }
+
+  .loading-dots {
+    display: inline-block;
+    animation: loadingPulse 1s infinite;
+  }
+
+  // FOR / AGAINST position badge
+  &__name {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    h3 {
+      margin: 0;
+    }
+  }
+
+  &__position {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    margin-top: 0 !important;
+    border-radius: 20px;
+
+    font-size: 9px !important;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+
+    &--for {
+      color: #35D6C5;
+      background: rgba(53, 214, 197, 0.12);
+    }
+
+    &--against {
+      color: #F5A34B;
+      background: rgba(245, 163, 75, 0.12);
+    }
+  }
+
+  @keyframes loadingPulse {
+
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    height: 280px;
+    padding: 18px;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    height: 260px;
+    padding: 16px;
+
+    &__header {
+      margin-bottom: 15px;
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@use "../../../../../styles/variable" as *;
+
+.debate-navigation {
+  width: min(1200px, calc(100% - 48px));
+  margin: 20px auto 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 22px;
+    border-radius: $radius-full;
+
+    font-family: $font-primary;
+    font-size: $font-sm;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+
+  &__previous {
+    color: $text-primary;
+    background: rgba(7, 25, 29, 0.8);
+    border: 1px solid rgba(168, 181, 189, 0.4);
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  &__next {
+    color: #071117;
+    background: $accent-gold;
+    border: 1px solid $accent-gold;
+
+    &:hover {
+      box-shadow: 0 0 16px rgba(244, 199, 123, 0.3);
+      transform: translateY(-2px);
+    }
+  }
+
+  .debate-navigation__next:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(50%);
+    box-shadow: none;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    width: 100%;
+    gap: 12px;
+
+    button {
+      padding: 10px 14px;
+      font-size: $font-xs;
+    }
+  }
+}

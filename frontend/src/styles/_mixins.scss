@@ -1,0 +1,76 @@
+@use "./variable" as *;
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin glass-card {
+  background: rgba(13, 32, 42, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid $border-primary;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+}
+
+@mixin claude-glow {
+  border: 1px solid $border-claude;
+  box-shadow: $glow-claude;
+}
+
+@mixin chatgpt-glow {
+  border: 1px solid $border-chatgpt;
+  box-shadow: $glow-chatgpt;
+}
+
+@mixin hover-lift {
+  transition: transform $transition-normal,
+              box-shadow $transition-normal;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @media (max-width: $breakpoint-laptop) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (max-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+@mixin text-gradient($from, $to) {
+  background: linear-gradient(90deg, $from, $to);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

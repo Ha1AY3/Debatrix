@@ -1,0 +1,185 @@
+@use "../../../../../styles/variable" as *;
+
+.conversation-bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  margin-bottom: 28px;
+
+  &__logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    max-width: 65%;
+    min-width: 0;
+  }
+
+  &__identity {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+
+    h3 {
+      color: rgb(220, 220, 220);
+      font-family: $font-heading;
+      font-size: $font-lg;
+      font-weight: 700;
+    }
+
+    span {
+      padding: 4px 10px;
+      border-radius: $radius-full;
+      font-size: $font-xs;
+      font-weight: 600;
+    }
+  }
+
+  &__message {
+    padding: 16px 20px;
+    color: $text-primary;
+    font-family: $font-primary;
+    font-size: $font-sm;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    border-radius: 4px 18px 18px 18px;
+
+    &__thinking {
+      color: #999;
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .thinking-dots {
+      display: inline-flex;
+      margin-left: 3px;
+
+      span {
+        animation: thinking 1.4s infinite;
+      }
+
+      span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+
+  }
+
+  // Claude
+  &--claude {
+    justify-content: flex-start;
+
+    .conversation-bubble__identity span {
+      color: #F5A34B;
+      background: rgba(245, 163, 75, 0.15);
+    }
+
+    .conversation-bubble__message {
+      background: rgba(7, 25, 29, 0.88);
+      border: 1px solid rgba(245, 163, 75, 0.7);
+      box-shadow: 0 0 14px rgba(245, 163, 75, 0.08);
+    }
+  }
+
+  // ChatGPT
+  &--chatgpt {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+
+    .conversation-bubble__body {
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .conversation-bubble__identity {
+      flex-direction: row-reverse;
+    }
+
+    .conversation-bubble__identity span {
+      color: #35D6C5;
+      background: rgba(53, 214, 197, 0.15);
+    }
+
+    .conversation-bubble__message {
+      text-align: left;
+      border-radius: 18px 4px 18px 18px;
+      background: rgba(7, 25, 29, 0.88);
+      border: 1px solid rgba(53, 214, 197, 0.7);
+      box-shadow: 0 0 14px rgba(53, 214, 197, 0.08);
+    }
+  }
+}
+
+@keyframes thinking {
+
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+@media (max-width: $breakpoint-tablet) {
+  .conversation-bubble {
+    gap: 12px;
+
+    &__body {
+      max-width: 80%;
+    }
+
+    &__logo {
+      width: 35px;
+      height: 35px;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .conversation-bubble {
+    gap: 9px;
+    margin-bottom: 22px;
+
+    &__body {
+      max-width: calc(100% - 48px);
+    }
+
+    &__logo {
+      width: 30px;
+      height: 30px;
+    }
+
+    &__message {
+      padding: 12px 14px;
+      font-size: $font-xs;
+    }
+
+    &__identity {
+      gap: 6px;
+
+      h3 {
+        font-size: $font-lg;
+      }
+
+      span {
+        font-size: 10px;
+        padding: 3px 7px;
+      }
+    }
+  }
+}

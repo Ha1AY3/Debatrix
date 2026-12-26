@@ -1,0 +1,86 @@
+@use "./variable" as *;
+
+.font-display {
+  font-family: $font-display;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: $font-5xl;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: $font-3xl;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: $font-2xl;
+  font-weight: 600;
+}
+
+h4 {
+  font-size: $font-xl;
+  font-weight: 600;
+}
+
+.text-primary {
+  color: $text-primary;
+}
+
+.text-secondary {
+  color: $text-secondary;
+}
+
+.text-muted {
+  color: $text-muted;
+}
+
+.font-light {
+  font-weight: 300;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.text-claude {
+  background: linear-gradient(
+    90deg,
+    $claude-primary,
+    $claude-secondary
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-chatgpt {
+  background: linear-gradient(
+    90deg,
+    $chatgpt-primary,
+    $chatgpt-secondary
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.eyebrow {
+  font-family: $font-heading;
+  font-size: $font-xs;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: $text-muted;
+}

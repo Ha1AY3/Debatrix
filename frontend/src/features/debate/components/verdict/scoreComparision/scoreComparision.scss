@@ -1,0 +1,161 @@
+@use "../../../../../styles/variable" as *;
+
+.score-comparison {
+  width: 100%;
+  min-width: 0;
+  min-height: 260px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(7, 25, 29, 0.88);
+  border: 1px solid rgba(184, 201, 216, 0.45);
+  border-radius: $radius-lg;
+
+  &__header,
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__header {
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(168, 181, 189, 0.2);
+
+    span {
+      color: $text-primary;
+      font-size: $font-xs;
+      font-weight: 700;
+    }
+  }
+
+  &__claude-heading,
+  &__claude-score,
+  &__claude-total {
+    color: #F5A34B !important;
+  }
+
+  &__chatgpt-heading,
+  &__chatgpt-score,
+  &__chatgpt-total {
+    color: #35D6C5 !important;
+  }
+
+  &__body {
+    padding: 8px 0;
+  }
+
+  &__row {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(168, 181, 189, 0.12);
+  }
+
+  &__criterion {
+    color: $text-primary;
+    font-size: $font-xs;
+    font-weight: 500;
+  }
+
+  &__score {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    strong {
+      font-size: $font-xs;
+    }
+  }
+
+  &__bar {
+    flex: 1;
+    height: 6px;
+    min-width: 15px;
+    background: rgba(168, 181, 189, 0.16);
+    border-radius: $radius-full;
+    overflow: hidden;
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+    }
+
+    &--claude span {
+      background: #F5A34B;
+    }
+
+    &--chatgpt span {
+      background: #35D6C5;
+    }
+  }
+
+  &__total {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    padding-top: 14px;
+
+    >strong {
+      font-size: $font-lg;
+    }
+  }
+
+  &__total-label {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+
+    strong {
+      color: $text-primary;
+      font-size: $font-lg;
+    }
+
+    span {
+      color: $text-secondary;
+      font-size: $font-xs;
+    }
+  }
+
+}
+
+@media (max-width: $breakpoint-tablet) {
+  .score-comparison {
+    min-height: auto;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .score-comparison {
+    padding: 14px 12px;
+
+    &__header,
+    &__row,
+    &__total {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 5px;
+    }
+
+    &__criterion {
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    &__score {
+      gap: 4px;
+
+      strong {
+        font-size: 11px;
+      }
+    }
+
+    &__total-label strong {
+      font-size: $font-base;
+    }
+  }
+}

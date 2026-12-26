@@ -1,0 +1,29 @@
+@use "../../../../styles/variable" as *;
+
+.debate-page {
+    min-height: auto;
+    padding: 90px 6% 35px;
+
+    display: flex;
+    flex-direction: column;
+
+    .round-progress {
+        margin: 25px auto 0;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .debate-page {
+        min-height: auto;
+        padding-top: 0;
+        padding-bottom: -10px;
+    }
+}
+
+@media screen and (min-width: 577px) and (max-width: 768px) {
+    .debate-page {
+        min-height: auto;
+        padding-top: 0;
+        padding-bottom: -50px;
+    }
+}

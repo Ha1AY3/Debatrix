@@ -1,0 +1,73 @@
+@use "../../../../../styles/variable" as *;
+
+.personality-card {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: $radius-md;
+
+    background: rgba(10, 30, 35, 0.72);
+    color: $text-primary;
+
+    font-family: $font-primary;
+    font-size: $font-sm;
+    text-align: left;
+
+    cursor: pointer;
+    transition: all $transition-normal;
+
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+    }
+
+    &__label {
+        flex: 1;
+        font-weight: 500;
+    }
+
+    &__check {
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    &--claude {
+
+        &:hover,
+        &.selected {
+            border-color: $claude-primary;
+            background: rgba(245, 163, 75, 0.13);
+            color: $claude-secondary;
+            box-shadow: $glow-claude;
+        }
+    }
+
+    &--chatgpt {
+
+        &:hover,
+        &.selected {
+            border-color: $chatgpt-primary;
+            background: rgba(53, 214, 197, 0.12);
+            color: $chatgpt-secondary;
+            box-shadow: $glow-chatgpt;
+        }
+    }
+
+    &--deepseek {
+
+        &:hover,
+        &.selected {
+            border-color: $deepseek-primary;
+            background: rgba(184, 201, 216, 0.12);
+            color: $deepseek-secondary;
+            box-shadow: 0 0 15px rgba(184, 201, 216, 0.12);
+        }
+    }
+}

@@ -1,0 +1,52 @@
+.register-page {
+    .auth-container {
+        max-width: 540px;
+        margin: 35px auto;
+        margin-top: -20px;
+    }
+
+    .auth-card {
+        padding: 30px 35px;
+    }
+
+    .auth-form {
+        gap: 17px;
+    }
+}
+
+
+.register-success {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 16px;
+    margin: 25px 0;
+    border: 1px solid rgba(57, 214, 204, 0.3);
+    border-radius: 10px;
+    background: rgba(57, 214, 204, 0.07);
+
+    &__icon {
+        color: #39d6cc;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+
+        h3 {
+            color: #f4d99b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        p {
+            color: #a6b8b4;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+    }
+}

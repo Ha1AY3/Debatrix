@@ -1,0 +1,54 @@
+@use "../../../../../styles/variable" as *;
+
+.debate-arena {
+    width: min(1200px, calc(100% - 48px));
+    margin: 13px auto;
+
+    &__cards {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 23px;
+    }
+
+    &__vs {
+        color: $accent-gold;
+        font-family: $font-display;
+        font-size: $font-2xl;
+        font-weight: 700;
+        text-shadow: 0 0 15px rgba(244, 199, 123, 0.35);
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        width: calc(100% - 32px);
+        margin: auto;
+
+        &__cards {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr);
+            gap: 8px;
+            align-items: center;
+        }
+
+        &__vs {
+            display: block;
+            font-size: $font-xl;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 100%;
+        margin: auto;
+
+        &__cards {
+            grid-template-columns: 1fr;
+            gap: 19px;
+        }
+
+        &__vs {
+            display: block;
+            text-align: center;
+        }
+    }
+}

@@ -1,0 +1,227 @@
+@use "../../../../../styles/variable" as *;
+
+.replay-verdict {
+    width: 100%;
+    padding: 15px 10px 5px;
+
+    &__winner {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 5px;
+        margin-bottom: 28px;
+    }
+
+    &__winner-name {
+        display: block;
+        width: 100%;
+        margin: 2px auto 0;
+        text-align: center;
+
+        color: $text-primary;
+        font-family: 'Cinzel', serif;
+        font-size: clamp(30px, 4vw, 46px);
+        letter-spacing: 2px;
+
+        .claude {
+            color: #F5A34B;
+        }
+
+        .chatgpt {
+            color: #35D6C5;
+        }
+    }
+
+    &__crown {
+        color: $accent-gold;
+        font-size: 38px;
+        line-height: 1;
+    }
+
+    &__label {
+        color: $accent-gold;
+        font-family: $font-heading;
+        font-size: $font-xs;
+        font-weight: 700;
+        letter-spacing: 3px;
+    }
+
+    &__summary {
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto 25px;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    &__judge,
+    &__score {
+        min-height: 175px;
+        padding: 22px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        background: rgba(7, 25, 29, 0.8);
+        border: 1px solid rgba(184, 201, 216, 0.25);
+        border-radius: 14px;
+    }
+
+    &__judge {
+        img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            margin-bottom: 9px;
+        }
+
+        h3 {
+            color: $text-primary;
+            font-family: $font-heading;
+            font-size: $font-base;
+            margin-bottom: 4px;
+        }
+
+        p {
+            color: $text-secondary;
+            font-size: $font-xs;
+            margin-bottom: 12px;
+        }
+
+        span {
+            padding: 7px 15px;
+            border: 1px solid rgba(244, 199, 123, 0.35);
+            border-radius: $radius-full;
+            background: rgba(244, 199, 123, 0.1);
+            color: $accent-gold;
+            font-size: $font-xs;
+        }
+    }
+
+    &__score {
+        >p {
+            color: $text-secondary;
+            font-size: $font-xs;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+    }
+
+    &__score-values {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+
+        font-family: $font-heading;
+        font-size: $font-xl;
+        font-weight: 700;
+
+        .claude {
+            color: #F5A34B;
+        }
+
+        .chatgpt {
+            color: #35D6C5;
+        }
+
+        >span:nth-child(2) {
+            color: $text-secondary;
+        }
+    }
+
+    &__score-labels {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 20px 1fr;
+        text-align: center;
+        margin-top: 10px;
+
+        span {
+            color: $text-secondary;
+            font-size: $font-xs;
+        }
+
+        span:first-child {
+            grid-column: 1;
+        }
+
+        span:last-child {
+            grid-column: 3;
+        }
+    }
+
+    &__reasoning {
+        width: 100%;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 22px 25px;
+
+        background: rgba(7, 25, 29, 0.8);
+        border: 1px solid rgba(244, 199, 123, 0.25);
+        border-radius: 14px;
+
+        h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 13px;
+
+            color: $text-primary;
+            font-family: $font-heading;
+            font-size: $font-base;
+
+            span {
+                color: $accent-gold;
+                font-size: 20px;
+            }
+        }
+
+        p {
+            color: $text-secondary;
+            font-family: $font-primary;
+            font-size: $font-sm;
+            line-height: 1.7;
+        }
+    }
+}
+
+@media (max-width: $breakpoint-mobile) {
+    .replay-verdict {
+        padding: 12px 0;
+
+        &__summary {
+            gap: 10px;
+        }
+
+        &__judge,
+        &__score {
+            min-height: 150px;
+            padding: 12px 8px;
+        }
+
+        &__judge h3 {
+            font-size: $font-sm;
+        }
+
+        &__score-values {
+            gap: 6px;
+            font-size: $font-base;
+        }
+
+        &__reasoning {
+            padding: 17px;
+
+            p {
+                font-size: $font-xs;
+            }
+        }
+    }
+}

@@ -1,0 +1,318 @@
+@use "../../../../../styles/variable" as *;
+
+.match-history-card {
+  display: grid;
+  grid-template-columns: 65px minmax(280px, 1fr) 125px 90px 110px 96px;
+  align-items: center;
+  gap: 20px;
+
+  width: 100%;
+  min-height: 112px;
+  padding: 18px 24px;
+  margin-bottom: 14px;
+
+  background: rgba(7, 25, 29, 0.88);
+  border: 1px solid rgba(53, 214, 197, 0.2);
+  border-radius: 16px;
+
+  transition: border-color 0.25s ease, background 0.25s ease;
+
+  &:hover {
+    border-color: rgba(244, 199, 123, 0.55);
+    background: rgba(12, 35, 40, 0.95);
+  }
+
+  &__id {
+    color: $text-primary;
+    font-family: $font-heading;
+    font-size: $font-sm;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  &__details {
+    min-width: 0;
+
+    h3 {
+      color: $text-primary;
+      font-family: $font-primary;
+      font-size: $font-sm;
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0 0 10px;
+    }
+  }
+
+  &__personalities {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: $radius-full;
+      font-size: $font-xs;
+      font-weight: 600;
+      white-space: nowrap;
+
+      img {
+        width: 14px;
+        height: 14px;
+        object-fit: contain;
+      }
+    }
+  }
+
+  &__claude {
+    color: #F5A34B;
+    background: rgba(245, 163, 75, 0.12);
+  }
+
+  &__chatgpt {
+    color: #35D6C5;
+    background: rgba(53, 214, 197, 0.12);
+  }
+
+  &__judge {
+    color: #D1DFE9;
+    background: rgba(184, 201, 216, 0.12);
+  }
+
+  &__winner {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  &__winner-label {
+    color: $text-secondary;
+    font-size: $font-xs;
+  }
+
+  &__winner-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: $font-sm;
+    font-weight: 600;
+    white-space: nowrap;
+
+    img {
+      width: 23px;
+      height: 23px;
+      object-fit: contain;
+    }
+
+    &--claude {
+      color: #F5A34B;
+    }
+
+    &--chatgpt {
+      color: #35D6C5;
+    }
+  }
+
+  &__scores {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: $font-heading;
+    font-size: $font-sm;
+    font-weight: 700;
+    white-space: nowrap;
+    color: $text-secondary;
+  }
+
+  &__claude-score {
+    color: #F5A34B;
+  }
+
+  &__chatgpt-score {
+    color: #35D6C5;
+  }
+
+  &__date {
+    color: $text-secondary;
+    font-size: $font-xs;
+    white-space: nowrap;
+  }
+
+  // Actions
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  &__play-btn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid $accent-gold;
+    border-radius: 50%;
+    background: rgba(244, 199, 123, 0.08);
+    color: $accent-gold;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: $accent-gold;
+      color: $bg-primary;
+      transform: scale(1.08);
+      box-shadow: 0 0 14px rgba(244, 199, 123, 0.25);
+    }
+  }
+
+  &__delete-btn {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(224, 82, 82, 0.3);
+    border-radius: 10px;
+    background: transparent;
+    color: #D77D82;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(224, 82, 82, 0.12);
+      border-color: #D77D82;
+      color: #F08C91;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Laptop
+
+@media (max-width: $breakpoint-laptop) {
+  .match-history-card {
+    grid-template-columns: 55px minmax(180px, 1fr) 110px 80px 90px;
+    gap: 14px;
+    padding: 16px 18px;
+
+    &__date {
+      display: none;
+    }
+  }
+}
+
+// Tablet
+
+@media (max-width: $breakpoint-tablet) {
+  .match-history-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "id ."
+      "details details"
+      "winner winner"
+      "scores actions";
+    gap: 12px;
+
+    &__id {
+      grid-area: id;
+    }
+
+    &__details {
+      grid-area: details;
+    }
+
+    &__winner {
+      grid-area: winner;
+      flex-direction: row;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    &__scores {
+      grid-area: scores;
+      justify-content: flex-start;
+      margin-top: 5px;
+    }
+
+    &__actions {
+      grid-area: actions;
+      justify-content: flex-end;
+      align-self: center;
+    }
+  }
+}
+
+// Mobile
+
+@media (max-width: $breakpoint-mobile) {
+  .match-history-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "id ."
+      "details details"
+      "winner winner"
+      "scores actions";
+    gap: 12px;
+    padding: 15px;
+
+    &__details h3 {
+      font-size: $font-xs;
+      line-height: 1.5;
+    }
+
+    &__personalities {
+      gap: 5px;
+
+      span {
+        font-size: 10px;
+        padding: 4px 6px;
+      }
+    }
+
+    &__winner-name {
+      font-size: $font-xs;
+    }
+
+    &__scores {
+      font-size: $font-xs;
+    }
+
+    &__actions {
+      justify-content: flex-end;
+      align-self: center;
+      gap: 8px;
+    }
+
+    &__play-btn {
+      width: 38px;
+      height: 38px;
+    }
+
+    &__delete-btn {
+      width: 36px;
+      height: 36px;
+    }
+  }
+}

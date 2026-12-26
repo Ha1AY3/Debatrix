@@ -1,0 +1,38 @@
+@use "../../../../../styles/variable" as *;
+
+.debate-topic {
+    width: fit-content;
+    max-width: 90%;
+    margin: 35px auto;
+
+    padding: 12px 30px;
+
+    border: 1px solid rgba(53, 214, 197, 0.45);
+    border-radius: $radius-full;
+
+    background: rgba(7, 25, 29, 0.65);
+
+    color: rgb(218, 218, 218);
+    font-family: $font-heading;
+    font-size: $font-base;
+    font-weight: 600;
+    font-style: italic;
+    text-align: center;
+
+    box-shadow: 0 0 15px rgba(53, 214, 197, 0.08);
+
+    @media (max-width: $breakpoint-tablet) {
+        width: 90%;
+        margin: 30px auto;
+        padding: 12px 22px;
+        font-size: $font-sm;
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        width: 100%;
+        margin: 25px auto;
+        padding: 11px 15px;
+        border-radius: 30px;
+        font-size: $font-xs;
+    }
+}

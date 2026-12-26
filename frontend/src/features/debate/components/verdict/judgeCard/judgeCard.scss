@@ -1,0 +1,72 @@
+@use "../../../../../styles//variable" as *;
+
+.judge-card {
+  width: 250px;
+  min-width: 0;
+  min-height: 240px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: -11rem;
+
+  background: rgba(7, 25, 29, 0.82);
+  border: 1px solid rgba(184, 201, 216, 0.5);
+  border-radius: $radius-lg;
+
+  box-shadow: 0 0 18px rgba(184, 201, 216, 0.08);
+
+  &__logo {
+    width: 65px;
+    height: 55px;
+    object-fit: contain;
+    margin-bottom: 12px;
+  }
+
+  &__name {
+    color: $text-primary;
+    font-family: $font-heading;
+    font-size: $font-xl;
+    font-weight: 700;
+  }
+
+  &__role {
+    margin-top: 5px;
+    color: $text-secondary;
+    font-size: $font-xs;
+  }
+
+  &__personality {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    margin-top: 22px;
+    padding: 9px 16px;
+
+    border-radius: $radius-full;
+    background: rgba(244, 199, 123, 0.13);
+    border: 1px solid rgba(244, 199, 123, 0.35);
+
+    color: $accent-gold;
+    font-size: $font-xs;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: $breakpoint-tablet) {
+  .judge-card {
+    margin-top: 0;
+    width: min(100%, 280px);
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .judge-card {
+    min-height: 190px;
+    padding: 20px;
+  }
+}

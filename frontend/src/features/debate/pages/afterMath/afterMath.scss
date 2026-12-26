@@ -1,0 +1,113 @@
+@use "../../../../styles/variable" as *;
+
+.aftermath-page {
+    min-height: 100vh;
+    padding: 90px 6% 50px;
+
+    &__conversation-header {
+        width: 100%;
+        max-width: 1100px;
+        margin: 35px auto 30px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+
+        p {
+            color: $text-secondary;
+            font-family: $font-primary;
+            font-size: $font-sm;
+        }
+    }
+
+    &__error {
+        width: fit-content;
+        max-width: 90%;
+        margin: 20px auto;
+        padding: 14px 20px;
+
+        color: #ffb4b4;
+        background: rgba(255, 75, 75, 0.08);
+        border: 1px solid rgba(255, 100, 100, 0.3);
+        border-radius: 10px;
+
+        font-size: 14px;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    &__conversation {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    &__actions {
+        width: 100%;
+        max-width: 1100px;
+        margin: 40px auto 20px;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    &__new-match-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 24px;
+        border: 1px solid $accent-gold;
+        border-radius: 40px;
+        background: $accent-gold;
+        color: $bg-primary;
+        font-family: $font-heading;
+        font-size: $font-sm;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(244, 199, 123, 0.2);
+        }
+    }
+}
+
+@media (max-width: $breakpoint-tablet) {
+    .aftermath-page {
+        padding: 35px 4%;
+
+        .setup-header {
+            margin-top: 40px;
+        }
+
+        &__conversation-header {
+            margin: 25px auto;
+        }
+
+        &__conversation {
+            max-width: 850px;
+        }
+    }
+}
+
+@media (max-width: $breakpoint-mobile) {
+    .aftermath-page {
+        padding: 25px 16px;
+
+        .setup-header {
+            margin-top: 70px;
+        }
+
+        &__conversation-header {
+            flex-direction: column-reverse;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 20px auto 25px;
+        }
+
+        &__conversation {
+            width: 100%;
+        }
+    }
+}

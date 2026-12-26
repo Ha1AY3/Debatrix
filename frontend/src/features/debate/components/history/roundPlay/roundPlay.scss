@@ -1,0 +1,38 @@
+@use "../../../../../styles/variable" as *;
+
+.round-replay {
+  width: 100%;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  &__round {
+    color: $accent-gold;
+    font-family: $font-heading;
+    font-size: $font-sm;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  &__label {
+    color: $text-secondary;
+    font-size: $font-xs;
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .round-replay {
+    &__header {
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    &__round {
+      font-size: $font-xs;
+    }
+  }
+}

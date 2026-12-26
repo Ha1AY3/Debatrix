@@ -1,0 +1,119 @@
+@use "../../../../../styles/variable" as *;
+
+.topic-input {
+    width: 100%;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    align-items: center;
+    gap: 5rem;
+    margin-left: -12rem;
+    margin-top: 15px;
+
+    &__label {
+        color: #f6dfb8;
+        font-family: $font-heading;
+        font-size: $font-xl;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    &__field {
+        width: 120%;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+
+        background: rgba(7, 25, 29, 0.72);
+        border: 1px solid rgba(220, 220, 205, 0.45);
+        border-radius: $radius-md;
+
+        transition: border-color $transition-normal,
+            box-shadow $transition-normal;
+
+        &:focus-within {
+            border-color: $accent-gold;
+            box-shadow: 0 0 14px rgba(244, 199, 123, 0.10);
+        }
+
+        input {
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            white-space: nowrap;
+            overflow-x: auto;
+            text-overflow: clip;
+            padding: 13px 16px;
+
+            background: transparent;
+            border: none;
+            outline: none;
+
+            color: $text-primary;
+            font-size: $font-sm;
+
+            &::placeholder {
+                color: rgba(220, 225, 220, 0.5);
+            }
+        }
+    }
+
+    &__shuffle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 12px 15px;
+        background: transparent;
+        color: $text-secondary;
+
+        &:hover {
+            color: $accent-gold;
+        }
+    }
+
+    &__error {
+        margin-top: 12px;
+        color: #ff7777;
+        font-size: $font-sm;
+        text-align: right;
+    }
+
+    @media (max-width: $breakpoint-tablet) {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-left: 0;
+        margin-top: 7px;
+
+        &__field {
+            width: 100%;
+            margin-top: -6px;
+        }
+    }
+
+    @media (max-width: 1300px) {
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 25px;
+        margin-left: 0;
+        max-width: 100%;
+
+        &__field {
+            width: 100%;
+            min-width: 0;
+        }
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        gap: 10px;
+        margin-top: 10px;
+
+        &__label {
+            font-size: $font-lg;
+        }
+
+        &__field {
+            width: 100%;
+            min-height: 46px;
+        }
+    }
+}

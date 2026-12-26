@@ -1,0 +1,35 @@
+@use "../../../../../styles/variable" as *;
+
+.match-history-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__empty {
+    width: 100%;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: rgba(7, 25, 29, 0.7);
+    border: 1px solid rgba(53, 214, 197, 0.2);
+    border-radius: 16px;
+
+    p {
+      color: $text-primary;
+      font-family: $font-heading;
+      font-size: $font-lg;
+      font-weight: 700;
+    }
+
+    span {
+      color: $text-secondary;
+      font-size: $font-sm;
+      text-align: center;
+    }
+  }
+}

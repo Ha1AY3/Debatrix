@@ -1,0 +1,90 @@
+@use "../../../../../styles/variable" as *;
+
+.winner-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+
+    &__crown {
+        color: $accent-gold;
+        font-size: 42px;
+        line-height: 1;
+        text-shadow: 0 0 18px rgba(244, 199, 123, 0.4);
+    }
+
+    &__label {
+        margin-top: 8px;
+        color: $accent-gold;
+        font-family: $font-heading;
+        font-size: $font-sm;
+        font-weight: 600;
+        letter-spacing: 3px;
+    }
+
+    &__name {
+        margin-top: 5px;
+        color: #e5e5e4;
+        font-family: $font-display;
+        font-size: clamp(36px, 4vw, 56px);
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+
+    &__claude-accent {
+        color: #F5A34B;
+    }
+
+    &__chatgpt-accent {
+        color: #35D6C5;
+    }
+
+}
+
+@media (max-width: 1300px) {
+    .winner-banner {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: $breakpoint-tablet) {
+    .winner-banner {
+        margin-top: 30px;
+
+        &__crown {
+            font-size: 36px;
+        }
+
+        &__label {
+            margin-top: 5px;
+        }
+
+        &__name {
+            margin-top: 3px;
+            font-size: 42px;
+        }
+    }
+}
+
+@media (max-width: $breakpoint-mobile) {
+    .winner-banner {
+        padding: 8px;
+        margin-top: 20px;
+
+        &__crown {
+            font-size: 30px;
+        }
+
+        &__label {
+            font-size: $font-xs;
+            letter-spacing: 2px;
+        }
+
+        &__name {
+            font-size: 30px;
+        }
+    }
+}

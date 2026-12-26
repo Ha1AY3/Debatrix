@@ -1,0 +1,73 @@
+
+$bg-primary: #071117;
+$bg-secondary: #0B1A22;
+$bg-tertiary: #10232D;
+$bg-card: #0D202A;
+$bg-card-hover: #142B36;
+
+$claude-primary: #F5A34B;
+$claude-secondary: #FFBE70;
+$claude-glow: rgba(245, 163, 75, 0.25);
+
+$chatgpt-primary: #35D6C5;
+$chatgpt-secondary: #72E9DC;
+$chatgpt-glow: rgba(53, 214, 197, 0.25);
+
+$deepseek-primary: #B8C9D8;
+$deepseek-secondary: #E1EAF2;
+
+$accent-gold: #F4C77B;
+$accent-orange: #F28C45;
+
+$text-primary: #F5F4EF;
+$text-secondary: #A8B5BD;
+$text-muted: #71818B;
+$text-dark: #071117;
+
+$border-primary: rgba(255, 255, 255, 0.10);
+$border-hover: rgba(255, 255, 255, 0.20);
+$border-claude: rgba(245, 163, 75, 0.45);
+$border-chatgpt: rgba(53, 214, 197, 0.45);
+
+$font-primary: 'Inter', sans-serif;
+$font-heading: 'Outfit', sans-serif;
+$font-display: 'Cinzel Decorative', serif;
+
+$font-xs: 0.75rem;
+$font-sm: 0.875rem;
+$font-base: 1rem;
+$font-lg: 1.125rem;
+$font-xl: 1.25rem;
+$font-2xl: 1.5rem;
+$font-3xl: 2rem;
+$font-4xl: 2.75rem;
+$font-5xl: 3.5rem;
+
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+$spacing-2xl: 3rem;
+$spacing-3xl: 4rem;
+
+$radius-sm: 6px;
+$radius-md: 12px;
+$radius-lg: 18px;
+$radius-xl: 24px;
+$radius-full: 999px;
+
+$shadow-card: 0 8px 30px rgba(0, 0, 0, 0.25);
+
+$glow-claude: 0 0 15px rgba(245, 163, 75, 0.18);
+
+$glow-chatgpt: 0 0 15px rgba(53, 214, 197, 0.18);
+
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+$breakpoint-mobile: 576px;
+$breakpoint-tablet: 768px;
+$breakpoint-laptop: 1024px;
+$breakpoint-desktop: 1280px;

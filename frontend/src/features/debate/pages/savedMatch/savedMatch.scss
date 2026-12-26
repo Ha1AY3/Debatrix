@@ -1,0 +1,177 @@
+@use "../../../../styles/variable" as *;
+
+.saved-match-page {
+  min-height: 100vh;
+  padding: 90px 6% 60px;
+
+  &__header {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    h1 {
+      color: rgb(214, 214, 214);
+      font-family: 'Cinzel', serif;
+      font-size: $font-2xl;
+      letter-spacing: 2px;
+    }
+
+    >span {
+      color: $text-secondary;
+      font-size: $font-sm;
+    }
+  }
+
+  &__footer {
+    width: 100%;
+    max-width: 1100px;
+    margin: 25px auto 0;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  &__back-btn {
+    align-self: flex-start;
+    padding: 10px 16px;
+    margin-top: 20px;
+    border: 1px solid rgba(244, 199, 123, 0.5);
+    border-radius: $radius-md;
+    background: transparent;
+    color: $accent-gold;
+    font-family: $font-primary;
+    font-size: $font-sm;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: rgba(244, 199, 123, 0.1);
+    }
+  }
+
+  &__topic {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 35px;
+    padding: 24px;
+
+    background: rgba(7, 25, 29, 0.88);
+    border: 1px solid rgba(53, 214, 197, 0.25);
+    border-radius: 14px;
+    text-align: center;
+
+    p {
+      color: $accent-gold;
+      font-size: $font-xs;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      color: rgb(226, 226, 226);
+      font-family: $font-heading;
+      font-size: $font-lg;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+  }
+
+  &__content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+
+  &__status {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: $text-primary;
+  }
+
+  &__aftermath {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  &__aftermath-message {
+    max-width: 85%;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(7, 25, 29, 0.8);
+    border: 1px solid rgba(184, 201, 216, 0.15);
+
+    span {
+      display: block;
+      margin-bottom: 9px;
+      font-weight: 700;
+      font-size: $font-sm;
+    }
+
+    p {
+      color: $text-primary;
+      font-size: $font-sm;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    &--claude {
+      align-self: flex-start;
+      border-left: 3px solid #F5A34B;
+
+      span {
+        color: #F5A34B;
+      }
+    }
+
+    &--chatgpt {
+      align-self: flex-end;
+      border-right: 3px solid #35D6C5;
+
+      span {
+        color: #35D6C5;
+      }
+    }
+  }
+
+}
+
+@media (max-width: $breakpoint-tablet) {
+  .saved-match-page {
+    padding: 40px 4%;
+    margin-top: 45px;
+
+    &__topic {
+      padding: 20px;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .saved-match-page {
+    padding: 25px 16px 40px;
+    margin-top: 90px;
+
+    &__header h1 {
+      font-size: $font-xl;
+    }
+
+    &__topic {
+      padding: 17px;
+
+      h2 {
+        font-size: $font-sm;
+      }
+    }
+  }
+}

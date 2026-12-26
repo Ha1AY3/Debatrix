@@ -1,0 +1,50 @@
+// @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    background: #061719;
+    overflow-x: hidden;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.auth-logo {
+    font-family: 'Cinzel', serif;
+}
+
+.auth-card__header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.auth-eyebrow {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    letter-spacing: 5px;
+}
+
+.auth-submit {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}

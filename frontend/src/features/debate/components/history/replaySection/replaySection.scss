@@ -1,0 +1,170 @@
+@use "../../../../../styles/variable" as *;
+
+.replay-section {
+    width: 100%;
+    margin-bottom: 18px;
+    overflow: hidden;
+
+    background: rgba(7, 25, 29, 0.82);
+    border: 1px solid rgba(53, 214, 197, 0.18);
+    border-radius: 16px;
+
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        border-color: rgba(244, 199, 123, 0.4);
+    }
+
+    &--open {
+        border-color: rgba(244, 199, 123, 0.55);
+        box-shadow: 0 0 24px rgba(244, 199, 123, 0.05);
+    }
+
+    &__header {
+        width: 100%;
+        min-height: 90px;
+        padding: 20px 26px;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+
+        border: none;
+        background: transparent;
+        color: $text-primary;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    &__heading {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-width: 0;
+    }
+
+    &__number {
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid rgba(244, 199, 123, 0.55);
+        border-radius: 12px;
+
+        color: $accent-gold;
+        background: rgba(244, 199, 123, 0.08);
+
+        font-family: $font-heading;
+        font-size: $font-sm;
+        font-weight: 700;
+    }
+
+    &__title-group {
+        h2 {
+            color: rgb(230, 230, 230);
+            font-family: $font-heading;
+            font-size: $font-base;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        p {
+            color: $text-secondary;
+            font-family: $font-primary;
+            font-size: $font-xs;
+        }
+    }
+
+    &__toggle {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        border: 1px solid rgba(244, 199, 123, 0.4);
+        border-radius: 50%;
+
+        color: $accent-gold;
+        font-size: 23px;
+
+        transition: all 0.25s ease;
+    }
+
+    &--open &__toggle {
+        background: $accent-gold;
+        color: $bg-primary;
+        transform: rotate(180deg);
+    }
+
+    &__collapse {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.45s ease;
+    }
+
+    &__content {
+        min-height: 0;
+        overflow: hidden;
+        padding: 0 26px;
+        border-top: 1px solid transparent;
+
+        transition:
+            padding 0.45s ease,
+            border-color 0.45s ease;
+    }
+
+    &--open &__collapse {
+        grid-template-rows: 1fr;
+    }
+
+    &--open &__content {
+        padding: 8px 26px 26px;
+        border-top-color: rgba(53, 214, 197, 0.12);
+    }
+}
+
+@media (max-width: $breakpoint-mobile) {
+    .replay-section {
+        border-radius: 12px;
+
+        &__header {
+            min-height: 76px;
+            padding: 15px;
+            gap: 10px;
+        }
+
+        &__heading {
+            gap: 12px;
+        }
+
+        &__number {
+            width: 36px;
+            height: 36px;
+            font-size: $font-xs;
+        }
+
+        &__title-group {
+            h2 {
+                font-size: $font-sm;
+            }
+
+            p {
+                font-size: 10px;
+            }
+        }
+
+        &__toggle {
+            width: 30px;
+            height: 30px;
+            font-size: 20px;
+        }
+    }
+}
