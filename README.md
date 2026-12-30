@@ -1,9 +1,7 @@
 
 <div align="center">
 
-<img src="frontend/public/logo.png" width="120" alt="Debatrix Logo">
-
-# ⚔️ DEBATRIX
+# DEBATRIX
 
 ### WHERE AI MINDS COLLIDE.
 
@@ -16,7 +14,7 @@
 <img src="https://img.shields.io/badge/TypeScript-Language-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
 <img src="https://img.shields.io/badge/LangGraph-AI%20Orchestration-7C3AED?style=for-the-badge">
 
-<br><br>
+<br>
 
 <a href="#features">Features</a> •
 <a href="#architecture">Architecture</a> •
@@ -26,9 +24,7 @@
 
 </div>
 
----
-
-<h2 align="center">✦ ABOUT THE PROJECT ✦</h2>
+<h2>ABOUT THE PROJECT</h2>
 
 **Debatrix** is an interactive AI debate platform that brings multiple AI models together in a structured battle of arguments.
 
@@ -44,19 +40,19 @@ The debaters enter a personality-driven aftermath conversation, reacting to the 
 
 ---
 
-<h2 align="center">✦ FEATURES ✦</h2>
+<h2 id="features">FEATURES</h2>
 
 <table>
 <tr>
 <td width="50%">
 
-<h3>⚔️ AI vs AI Debates</h3>
+<h3> AI vs AI Debates</h3>
 Watch Claude and ChatGPT compete in structured debates.
 
 </td>
 <td width="50%">
 
-<h3>🎭 Personality System</h3>
+<h3> Personality System</h3>
 Assign distinct personalities to each AI debater.
 
 </td>
@@ -64,13 +60,13 @@ Assign distinct personalities to each AI debater.
 <tr>
 <td>
 
-<h3>🎯 Custom Debate Topics</h3>
+<h3>Custom Debate Topics</h3>
 Enter your own topic or generate a random one.
 
 </td>
 <td>
 
-<h3>🔄 Three-Round Battles</h3>
+<h3>Three-Round Battles</h3>
 Opening arguments, counterarguments, and final arguments.
 
 </td>
@@ -78,13 +74,13 @@ Opening arguments, counterarguments, and final arguments.
 <tr>
 <td>
 
-<h3>⚖️ AI Judging System</h3>
+<h3>AI Judging System</h3>
 DeepSeek evaluates the debate and determines the winner.
 
 </td>
 <td>
 
-<h3>💬 Detailed Verdict</h3>
+<h3>Detailed Verdict</h3>
 View individual scores and the judge's reasoning.
 
 </td>
@@ -92,13 +88,13 @@ View individual scores and the judge's reasoning.
 <tr>
 <td>
 
-<h3>🔥 Personality-Driven Aftermath</h3>
+<h3>Personality-Driven Aftermath</h3>
 Watch the debaters react after the verdict.
 
 </td>
 <td>
 
-<h3>⚡ Real-Time Communication</h3>
+<h3>Real-Time Communication</h3>
 Live debate updates powered by Socket.IO.
 
 </td>
@@ -106,13 +102,13 @@ Live debate updates powered by Socket.IO.
 <tr>
 <td>
 
-<h3>🔐 Authentication</h3>
+<h3>Authentication</h3>
 User registration, email verification, login, and protected routes.
 
 </td>
 <td>
 
-<h3>📜 Match History & Replay</h3>
+<h3>Match History & Replay</h3>
 Access previous debates and revisit their arguments, verdicts, and aftermath.
 
 </td>
@@ -121,7 +117,7 @@ Access previous debates and revisit their arguments, verdicts, and aftermath.
 
 ---
 
-<h2 align="center" id="architecture">✦ SYSTEM ARCHITECTURE ✦</h2>
+<h2 id="architecture">SYSTEM ARCHITECTURE</h2>
 
 Debatrix follows a client-server architecture with REST APIs, real-time communication, and separate LangGraph workflows for debate execution and aftermath conversations.
 
@@ -289,7 +285,7 @@ flowchart TB
 
 ---
 
-<h2 align="center" id="workflow">✦ DEBATE WORKFLOW ✦</h2>
+<h2 id="workflow">DEBATE WORKFLOW</h2>
 
 Every debate follows a structured sequence:
 
@@ -298,42 +294,36 @@ Every debate follows a structured sequence:
 <td align="center" width="16%">
 
 <b>01</b><br><br>
-🎯<br>
 <b>SETUP</b>
 
 </td>
 <td align="center" width="16%">
 
 <b>02</b><br><br>
-🗣️<br>
 <b>OPENING</b>
 
 </td>
 <td align="center" width="16%">
 
 <b>03</b><br><br>
-⚔️<br>
 <b>COUNTER</b>
 
 </td>
 <td align="center" width="16%">
 
 <b>04</b><br><br>
-🏁<br>
 <b>FINAL</b>
 
 </td>
 <td align="center" width="16%">
 
 <b>05</b><br><br>
-⚖️<br>
 <b>VERDICT</b>
 
 </td>
 <td align="center" width="16%">
 
 <b>06</b><br><br>
-🔥<br>
 <b>AFTERMATH</b>
 
 </td>
@@ -351,7 +341,7 @@ The main debate and aftermath are implemented as separate LangGraph workflows.
 
 ---
 
-<h2 align="center" id="tech-stack">✦ TECHNOLOGY STACK ✦</h2>
+<h2 id="tech-stack">TECHNOLOGY STACK</h2>
 
 <table>
 <tr>
@@ -398,7 +388,7 @@ The main debate and aftermath are implemented as separate LangGraph workflows.
 
 ---
 
-<h2 align="center">✦ PROJECT STRUCTURE ✦</h2>
+<h2>PROJECT STRUCTURE</h2>
 
 ```text
 Debatrix/
@@ -440,7 +430,7 @@ Debatrix/
 
 ---
 
-<h2 align="center" id="installation">✦ GETTING STARTED ✦</h2>
+<h2 id="installation">GETTING STARTED</h2>
 
 <h3>Prerequisites</h3>
 
@@ -516,7 +506,7 @@ Open the local development URL displayed by Vite.
 
 ---
 
-<h2 align="center">✦ SECURITY ✦</h2>
+<h2>SECURITY</h2>
 
 Debatrix incorporates:
 
@@ -530,23 +520,7 @@ Debatrix incorporates:
 
 ---
 
-<h2 align="center">✦ DEMO & SCREENSHOTS ✦</h2>
-
-<div align="center">
-
-<b>Experience the debate arena.</b>
-
-<br><br>
-
-<!-- Add screenshots or a demo video link here -->
-
-<i>Demo video coming soon.</i>
-
-</div>
-
----
-
-<h2 align="center">✦ FUTURE ENHANCEMENTS ✦</h2>
+<h2>FUTURE ENHANCEMENTS</h2>
 
 - Additional AI debate participants.
 - More debate formats and judging styles.
@@ -556,24 +530,14 @@ Debatrix incorporates:
 
 ---
 
-<h2 align="center">✦ DEVELOPER ✦</h2>
-
 <div align="center">
 
-### Hajar
+  <p><strong><span style="color: #D4AF37;">THE DEBATE ENDS.</span></strong></p>
 
-Computer Science & Engineering
+  <p><strong>THE VERDICT SPEAKS.</strong></p>
 
-<a href="https://github.com/Ha1AY3">GitHub Profile</a>
+  <h3>DEBATRIX</h3>
 
-<br><br>
-
-**Built with curiosity, code, and a little competition between AI models.**
-
-<br>
-
-# ⚔️ DEBATRIX
-
-### WHERE AI MINDS COLLIDE.
+</div>
 
 </div>
